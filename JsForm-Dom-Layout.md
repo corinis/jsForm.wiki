@@ -1,0 +1,73 @@
+# Form Fields
+The name attribute is used for matching the object structure.
+
+Following form fields are supported:
+* input type="text"
+* input type="checkbox"
+* input type="password"
+* textarea
+* select
+* input type="file" class="blob": blobs will be converted to base64 
+	encoded strings and added to the object. make sure to annotate
+	the input with class="blob". This only works for current browsers
+	(so no IE<10!)
+
+# Display
+You can also jsut display any data by using an element with the class="field":
+* <span class="field">prefix.field</span>
+
+Note: the matching is in the content of the field. A name attribute will not work!
+
+### Collections
+A collection can contain either primitives (i.e. String, Number) or whole object structures. These have to be handled in the ui and the data structures.
+
+A collection needs two tags: a wrapper with the collection marker, and a container that is used as template.
+
+```html
+<div class="collection" data-field="data.links"> <!-- the wrapper -->
+	<div> <!--the container -->
+		... stuff to be repeated for each element of the collection ...
+	</div>
+</div>
+```
+
+Note: it does not matter what kind of tags are used for wrapper/container. It can be ul/li, tbody/tr, div/span. It is just
+	important to note, that only the FIRST CHILD of the wrappter is used as collection. If you have multiple elements,
+	they will be ignored.
+
+## Collection Editing
+
+You can add simple controls for modifying the collection (adding/removing elements). This is accomplished by adding 
+specific classes to tags within the collection:
+
+```html
+<table>
+<tbody class="collection" data-field="data.links"> <!-- the wrapper -->
+	<tr> <!--the container -->
+		<td><input name="links.href"/></td>
+		<td><span class="ui-icon ui-icon-trash delete"></span></td> <!-- class="delete" this control will delete the row -->
+	</tr>
+</tbody>
+</table>
+<span class="ui-icon ui-icon-plusthick add" data-field="data.links"></span> <!-- class="add" this control will create a new empty row -->
+```
+### Collection controls
+
+* class="delete": any element with this class within the container will get a click event that removes the current element. 
+* class="add" data-field="data.collection": any element OUTSIDE of the wrapper with the class add will act as a trigger 
+	for adding a new element
+
+```javascript
+$(".collection").on("deleteCollection", function(ev, line, data) {
+	// additional code when removing an element in the collection
+	alert("deleted: " + data.href);
+});
+
+$(".collection").on("addCollection", function(ev, line, data) {
+	// additional code when add an element to the collection, i.e. init the data
+	data.href = "http://www.example.com";
+	data.name = "unknown";
+});
+
+```
+
