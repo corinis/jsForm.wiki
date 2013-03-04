@@ -12,6 +12,14 @@ Following form fields are supported:
 	the input with class="blob". This only works for current browsers
 	(so no IE<10!)
 
+## Special css classes
+
+| css class     | Description                                |
+| ------------- |:------------------------------------------:|
+| number        | will be converted to a number in json      |
+| emptynull     | whitespace/empty will be a "null" in json  |
+| blob          | used with type="file" - in json: base64    |
+
 # Display
 You can also jsut display any data by using an element with the class="field":
 * <span class="field">prefix.field</span>
