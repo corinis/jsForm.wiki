@@ -32,7 +32,7 @@ $("#clear").click(functin(){
 ```
 
 # jsForm("fill", data)
-Fill the form based on a given data object. This will also call a revalidation of all fields.
+Fill the form based on a given data object. This will clear all fields before fillung and will call a revalidation of all fields.
 
 ```javascript
 $("#reload").click(function(){
