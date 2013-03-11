@@ -43,7 +43,7 @@ $("#reload").click(function(){
 });
 ```
 
-# jsform("equals", data)
+# jsForm("equals", data)
 Compare the current content/object of the jsForm with anotherobject. 
 
 
