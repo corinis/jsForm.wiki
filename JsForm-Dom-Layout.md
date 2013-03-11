@@ -59,6 +59,9 @@ specific classes to tags within the collection:
 </table>
 <span class="ui-icon ui-icon-plusthick add" data-field="data.links"></span> <!-- class="add" this control will create a new empty row -->
 ```
+
+**If you omit the "tbody" and add the collection directly in the table, it will not work in i.e. firefox, because firefox automatically adds the tbody element!**
+
 ### Collection controls
 
 * class="delete": any element with this class within the container will get a click event that removes the current element. 
@@ -85,13 +88,15 @@ Quite often you do not simply want to create a new element within a collection, 
 This can be accomplished by using the "insert" control and events:
 
 ```html
-<table class="collection" data-field="data.users">
+<table>
+<tbody class="collection" data-field="data.users">
 	<tr>
 		<td><span class="ui-icon ui-icon-minusthick delete"></span></td>
 		<td>
 			<span class="field">users.userName</span>
 		</td>
 	</tr>
+</tbody>
 </table>
 <div class="button insertAction" data-field="data.users" style="float:right"><span class="ui-icon ui-icon-pencil"></span></div>
 Add: <input id="userSelectionAutcomplete" class="insert" data-field="data.users"/>
