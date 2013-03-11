@@ -79,3 +79,27 @@ $(".collection").on("addCollection", function(ev, line, data) {
 
 ```
 
+## Collection Selection (i.e. autocomplete)
+Quite often you do not simply want to create a new element within a collection, but rather have an autocomplete control that allows to select an element from the database which you want to add.
+
+This can be accomplished by using the "insert" control and events:
+
+```html
+<table class="collection" data-field="data.users">
+	<tr>
+		<td><span class="ui-icon ui-icon-minusthick delete"></span></td>
+		<td>
+			<span class="field">users.userName</span>
+		</td>
+	</tr>
+</table>
+<div class="button insertAction" data-field="data.users" style="float:right"><span class="ui-icon ui-icon-pencil"></span></div>
+Add: <input id="userSelectionAutcomplete" class="insert" data-field="data.users"/>
+```
+
+The logic behind this control is similar to the normal collection. In this case the collection template (the "tr") will be filled with the data object returned by the autocomplete. The autocomplete itself is just the standard jquery ui [autocomplete](http://jqueryui.com/autocomplete/) which will trigger a predefined event:
+
+```javascript
+TBD
+```
+
