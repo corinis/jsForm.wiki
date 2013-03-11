@@ -5,8 +5,23 @@ jsForm works as a jQuery plugin and allows basically any type of container to be
 Constructor with the (optional) config object:
 ```javascript
 $("#myForm").jsForm({
-	data: myDataObject,
-	prefix: "customPrefix"
+	/**
+	 * enable form control rendering (if jsForm.controls is available) and validation
+	 */
+	controls: true,
+	/**
+	 * the object used to fill/collect data
+	 */
+	data: null,
+	/**
+	 * the prefix used to annotate theinput fields
+	 */
+	prefix: "data",
+	/**
+	 * set to false to only validate visible fields. 
+	 * This is discouraged especially when you have tabs or similar elements in your form.
+	 */
+	validateHidden: true
 })
 ```
 
