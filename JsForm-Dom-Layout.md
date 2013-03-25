@@ -21,12 +21,12 @@ Following form fields are supported:
 | blob          | used with type="file" - in json: base64    |
 
 # Display
-You can also jsut display any data by using an element with the class="field":
+You can also just display any data by using an element with the class="field":
 * <span class="field">prefix.field</span>
 
 Note: the matching is in the content of the field. A name attribute will not work!
 
-### Collections
+# Collections
 A collection can contain either primitives (i.e. String, Number) or whole object structures. These have to be handled in the ui and the data structures.
 
 A collection needs two tags: a wrapper with the collection marker, and a container that is used as template.
@@ -42,6 +42,23 @@ A collection needs two tags: a wrapper with the collection marker, and a contain
 Note: it does not matter what kind of tags are used for wrapper/container. It can be ul/li, tbody/tr, div/span. It is just
 	important to note, that only the FIRST CHILD of the wrappter is used as collection. If you have multiple elements,
 	they will be ignored.
+
+## Collection Sorting
+
+| attributes    | Description                                                 |
+| ------------- |:-----------------------------------------------------------:|
+| data-sort     | die name of the field to use for sorting                    |
+| data-sorttype | the type. default is Number [number,alpha,alphainsensitiv]  |
+| data-sortdesc | set to true to sort descending instead of ascending         |
+
+```html
+<div class="collection sort" data-field="data.groups" data-sort="priority" data-sorttype="number" data-sortdesc="true">
+<fieldset>
+	<legend>Group: <span class="field">groups.name</span></legend>
+</fieldset>
+</div>
+
+```
 
 ## Collection Editing
 
