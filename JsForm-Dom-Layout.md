@@ -60,6 +60,8 @@ Note: it does not matter what kind of tags are used for wrapper/container. It ca
 
 ```
 
+Note: you can have controls to change the sorting. These work only if sorttype=Number because it will automatically overwrite the given sort-field with an ascending position value (1st element=0)
+
 ## Collection Editing
 
 You can add simple controls for modifying the collection (adding/removing elements). This is accomplished by adding 
