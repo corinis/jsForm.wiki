@@ -57,10 +57,9 @@ Note: it does not matter what kind of tags are used for wrapper/container. It ca
 	<legend>Group: <span class="field">groups.name</span></legend>
 </fieldset>
 </div>
-
 ```
 
-Note: you can have controls to change the sorting. These work only if sorttype=Number because it will automatically overwrite the given sort-field with an ascending position value (1st element=0)
+Note: you can have controls to change the sorting. These work only if sorttype=Number and if it is soprted ascending because it will automatically overwrite the given sort-field with an ascending position value (1st element=0)
 
 ## Collection Editing
 
@@ -86,6 +85,9 @@ specific classes to tags within the collection:
 * class="delete": any element with this class within the container will get a click event that removes the current element. 
 * class="add" data-field="data.collection": any element OUTSIDE of the wrapper with the class add will act as a trigger 
 	for adding a new element
+* class="sortUp": only available in sortable collection with type=number. This will move the current entry up.
+* class="sortDown": only available in sortable collection with type=number. This will move the current entry down.
+
 
 ```javascript
 $(".collection").on("deleteCollection", function(ev, line, data) {
@@ -100,6 +102,19 @@ $(".collection").on("addCollection", function(ev, line, data) {
 });
 
 ```
+
+### Collection reordering
+You can use drag'n drop using http://jqueryui.com/sortable/ . To enable this simply add "sortable" to the collection element:
+
+```html
+<div class="collection sort reorder" data-field="data.groups" data-sort="priority" data-reorder="{}">
+<fieldset>
+	<legend>Group: <span class="field">groups.name</span></legend>
+</fieldset>
+</div>
+```
+
+Note: The options for the sortable controll will be read from the "data-reorder" element. 
 
 ## Collection Selection (i.e. autocomplete)
 Quite often you do not simply want to create a new element within a collection, but rather have an autocomplete control that allows to select an element from the database which you want to add.
