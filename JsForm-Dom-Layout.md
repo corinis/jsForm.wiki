@@ -103,11 +103,11 @@ $(".collection").on("addCollection", function(ev, line, data) {
 
 ```
 
-### Collection reordering
+### Collection sorting
 You can use drag'n drop using http://jqueryui.com/sortable/ . To enable this simply add "sortable" to the collection element:
 
 ```html
-<div class="collection sort reorder" data-field="data.groups" data-sort="priority" data-reorder="{}">
+<div class="collection sort sortable" data-field="data.groups" data-sort="priority" data-sortable='{"placeholder":"ui-state-highlight"}'>
 <fieldset>
 	<legend>Group: <span class="field">groups.name</span></legend>
 </fieldset>
