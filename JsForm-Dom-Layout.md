@@ -17,9 +17,7 @@ Following form fields are supported:
 | css class     | Description                                |
 | ------------- |:------------------------------------------|
 | number        | will be converted to a number in json      |
-| percent       | the number in the input will be treated as as percentage: 
-when displaying the actual number shown is the saved number*100:
-shown: 30 -> saved 0.3      |
+| percent       | the number in the input will be treated as as percentage. When displaying the actual number shown is the saved number*100: shown: 30 -> saved 0.3      |
 | emptynull     | whitespace/empty will be a "null" in json  |
 | blob          | used with type="file" - in json: base64    |
 
