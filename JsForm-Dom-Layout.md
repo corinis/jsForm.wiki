@@ -20,6 +20,7 @@ Following form fields are supported:
 | percent       | the number in the input will be treated as as percentage. When displaying the actual number shown is the saved number*100: shown: 30 -> saved 0.3      |
 | emptynull     | whitespace/empty will be a "null" in json  |
 | blob          | used with type="file" - in json: base64    |
+| object        | uses the pattern in data-display to render the input field based on the object  |
 
 # Display
 You can also just display any data by using an element with the class="field":
@@ -60,7 +61,7 @@ Note: it does not matter what kind of tags are used for wrapper/container. It ca
 </div>
 ```
 
-Note: you can have controls to change the sorting. These work only if sorttype=Number and if it is soprted ascending because it will automatically overwrite the given sort-field with an ascending position value (1st element=0)
+Note: you can have controls to change the sorting. These work only if sorttype=Number and if it is sorted ascending because it will automatically overwrite the given sort-field with an ascending position value (1st element=0)
 
 ## Collection Editing
 
@@ -170,3 +171,22 @@ $("#userSelectionAutcomplete").autocomplete({
 });
 ```
 The rest is handled by the form framework. It will create a new duplicate of the template (in this case a new 'tr'), fill it with data from the selected object and make sure it is serialized with all data in the final object. You can even use input fields to modify fields on the selected element.
+
+## Single object in input field
+It is also possible to fill just a single input field with data from a complex object. This is especially useful, when you have a sub-object and want to select/change it using i.e. an autocomplete control.
+
+To display the data you need to use class="object":
+```html
+<input class="object" data-display="id, ': ', name, ' (', group.name, ')'" name="data.owner"/>
+```
+The data-display provides the "skin" for displaying the object. It is just a list of comma seperated fields. Each field can either be a string, or a reference to the object. For string you can use single or double quotes (so you can escape one with the other).
+
+When retrieving the original object, the field will be replaced with the data().pojo element of the input.
+
+So if you want to delete the object on the field, just clear the pojo data:
+```javascript
+ $("clear").click(function() {
+   $("input[name='data.owner']").data().pojo = null;
+ });
+
+```
