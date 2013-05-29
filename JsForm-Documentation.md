@@ -29,7 +29,7 @@ Note: the default prefix is "data" all fields are accessed through html using th
 	using dot-notation (i.e. prefix.field.value). It is NOT possible to reference into collections
 	use javascript for that.
 
-# jsForm("get")
+## jsForm("get")
 Deserialize the object based on the form and returns the new object. This will analyze any
 fields matching the given prefix and update the existing data object.
 
@@ -37,7 +37,7 @@ fields matching the given prefix and update the existing data object.
 alert(JSON.stringify($("#details").jsForm("get"), null, " "));
 ```
 
-# jsForm("clear")
+## jsForm("clear")
 Calling this will clear the given form.
 
 ```javascript
@@ -46,7 +46,7 @@ $("#clear").click(functin(){
 });
 ```
 
-# jsForm("fill", data)
+## jsForm("fill", data)
 Fill the form based on a given data object. This will clear all fields before fillung and will call a revalidation of all fields.
 
 ```javascript
@@ -58,7 +58,7 @@ $("#reload").click(function(){
 });
 ```
 
-# jsForm("equals", data)
+## jsForm("equals", data)
 Compare the current content/object of the jsForm with anotherobject. 
 
 
@@ -73,3 +73,9 @@ $("#check").click(function(){
 	};
 });
 ```
+
+# Field Events
+When retrieving/setting data, jsForm will generate events that can be handled to apply special formatting or validation.
+
+## .on("validate")
+Before a form field is queried for data, the validate event is thrown to it. Using this you can preprocess the value and/or set the invalid class on the field. 
