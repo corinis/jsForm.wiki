@@ -52,10 +52,10 @@ Note: it does not matter what kind of tags are used for wrapper/container. It ca
 | ------------- |:-----------------------------------------------------------:|
 | data-sort     | die name of the field to use for sorting                    |
 | data-sorttype | the type. default is Number [number,alpha,alphainsensitiv]  |
-| data-sortdesc | set to true to sort descending instead of ascending         |
+| data-sortdesc | add this tosort descending instead of ascending       |
 
 ```html
-<div class="collection sort" data-field="data.groups" data-sort="priority" data-sorttype="number" data-sortdesc="true">
+<div class="collection sort" data-field="data.groups" data-sort="priority" data-sorttype="number">
 <fieldset>
 	<legend>Group: <span class="field">groups.name</span></legend>
 </fieldset>
