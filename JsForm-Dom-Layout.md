@@ -99,9 +99,15 @@ $(".collection").on("deleteCollection", function(ev, line, data) {
 });
 
 $(".collection").on("addCollection", function(ev, line, data) {
-	// additional code when add an element to the collection, i.e. init the data
-	data.href = "http://www.example.com";
-	data.name = "unknown";
+   // additional code when add an element to the collection, i.e. init the data
+   data.href = "http://www.example.com";
+   data.name = "unknown";
+   $(line).find("input[name='title']").autcomplete();
+});
+
+$(".collection").on("postAddCollection", function(ev, line, data) {
+   // do something after an element has been rendered
+   $(line).find("input[name='title']").focus();
 });
 
 ```
