@@ -38,6 +38,13 @@ A collection needs two tags: a wrapper with the collection marker, and a contain
 <div class="collection" data-field="data.links"> <!-- the wrapper -->
 	<div> <!--the container -->
 		... stuff to be repeated for each element of the collection ...
+		<input name="links.name"/>
+	</div>
+</div>
+
+<div class="collection" data-field="data.simplearray"> <!-- the wrapper for a simple array field -->
+	<div>
+		<input name="simplearray."/> <!-- since there are no "fields" in a simple type - just reference without a real name (stop at .) -->
 	</div>
 </div>
 ```
