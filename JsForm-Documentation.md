@@ -37,15 +37,6 @@ fields matching the given prefix and update the existing data object.
 alert(JSON.stringify($("#details").jsForm("get"), null, " "));
 ```
 
-## jsForm("clear")
-Calling this will clear the given form.
-
-```javascript
-$("#clear").click(functin(){
-	$("#details").jsForm("clear");
-});
-```
-
 ## jsForm("fill", data)
 Fill the form based on a given data object. This will clear all fields before fillung and will call a revalidation of all fields.
 
@@ -55,6 +46,25 @@ $("#reload").click(function(){
 	$.getJSON('ajax/test.json', function(data) {
 		$("#details").jsForm("fill", data);
 	};
+});
+```
+## jsForm("clear")
+Calling this will clear the given form.
+
+```javascript
+$("#clear").click(functin(){
+	$("#details").jsForm("clear");
+});
+```
+
+## jsForm("reset")
+Reset the form with the last data, overwriting any changes made by the user.
+
+Note: This will clear and then build up the form again. so any DOM changes made externally might also be reverted!
+
+```javascript
+$("#reset").click(functin(){
+	$("#details").jsForm("reset");
 });
 ```
 
