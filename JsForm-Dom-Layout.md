@@ -22,6 +22,7 @@ Following form fields are supported:
 | blob          | used with type="file" - in json: base64    |
 | object        | uses the pattern in data-display to render the input field based on the object. on get this will retrieve the $(this).data("pojo") object instead of looking at the value  |
 | transient     | use this to ignore the value when calling get |
+| bool          | used for select boxes when holding a boolean value |
 
 # Display
 You can also just display any data by using an element with the class="field":
