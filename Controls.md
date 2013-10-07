@@ -64,3 +64,59 @@ It even allows change through other means (i.e. setting the value of the input d
  data-state-values='[{"value":"true","class":"ui-icon-check","title":"title for true"},{"value":"false","class":"ui-icon-radio-off","title":"title for off"},{"value":"null","class":"ui-icon-cancel","title":"title for third state"}]'/>
 ```
 
+# Internationalization
+
+Some controls allow internationalization:
+
+* input class="number"
+* input class="currency"
+* input class="time"
+* input class="datetime"
+
+You can specify the format user by setting a i18n data class on the $(document) element (it also works as global variable witht he name 'i18n':
+
+```
+$(function(){
+   // set english locale
+   $(document).data("i18n", {
+     date: {
+       "format": "M/d/yy h:mm a",
+       "monthsFull":["January","February","March","April","May","June","July","August","September","October","November","December"],
+       "monthsShort": ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+       "daysFull": ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+       "daysShort": ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+       "timeFormat": "h:mm a",
+       "longDateFormat": "EEEE, MMMM d, yyyy",
+       "shortDateFormat": "M/d/yy"
+     },
+     number: {
+       "format": "#,##0.###",
+       "groupingSeparator": ".",
+       "decimalSeparator": ","
+     }
+   });
+});
+```
+
+```
+$(function(){
+   // set german locale
+   $(document).data("i18n", {
+     date: {
+       "format": "dd.MM.yy HH:mm",
+       "monthsFull":["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember],
+       "monthsShort": ["Jan","Feb","Mrz","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],
+       "daysFull": ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],
+       "daysShort": ["So","Mo","Di","Mi","Do","Fr","Sa"],
+       "timeFormat": "HH:mm",
+       "longDateFormat": "EEEE, d. MMMM yyyy",
+       "shortDateFormat": "dd.MM.yy"
+     },
+     number: {
+       "format": "#.##0,###",
+       "groupingSeparator": ".",
+       "decimalSeparator": ","
+     }
+   });
+});
+```
