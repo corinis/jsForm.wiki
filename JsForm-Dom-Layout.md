@@ -24,6 +24,8 @@ Following form fields are supported:
 | transient     | use this to ignore the value when calling get |
 | bool          | used for select boxes when holding a boolean value |
 
+You can also add date and number formatting and internationalization - see https://github.com/corinis/jsForm/wiki/Controls for more information,
+
 # Display
 You can also just display any data by using an element with the class="field":
 * <span class="field">prefix.field</span>
