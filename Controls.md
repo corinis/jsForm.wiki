@@ -25,7 +25,9 @@ only allows integers - numbers without comma (can use autoclean to only allow co
 ```
 
 ## date
-you can set the date-format by use the "data-format=''" attribute (java style)
+you can set the date-format by use the "data-format=''" attribute (java style)-
+
+You MUST add the jQuery Format Plugin v1.2 or higher to use this correctly (see http://www.asual.com/jquery/format/)
 
 ```html
 <input type="text" class="date" data-format="dd.mm y"/>
