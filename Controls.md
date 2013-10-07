@@ -111,7 +111,7 @@ $(function(){
    $(document).data("i18n", {
      date: {
        "format": "dd.MM.yy HH:mm",
-       "monthsFull":["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember],
+       "monthsFull":["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],
        "monthsShort": ["Jan","Feb","Mrz","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],
        "daysFull": ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],
        "daysShort": ["So","Mo","Di","Mi","Do","Fr","Sa"],
