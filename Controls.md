@@ -98,8 +98,8 @@ $(function(){
      },
      number: {
        "format": "#,##0.###",
-       "groupingSeparator": ".",
-       "decimalSeparator": ","
+       "groupingSeparator": ",",
+       "decimalSeparator": "."
      }
    });
 });
@@ -121,8 +121,8 @@ $(function(){
      },
      number: {
        "format": "#.##0,###",
-       "groupingSeparator": ".",
-       "decimalSeparator": ","
+       "groupingSeparator": ",",
+       "decimalSeparator": "."
      }
    });
 });
