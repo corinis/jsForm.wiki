@@ -14,7 +14,14 @@ Note: mandatory can also be mixed with some of the other validation controls.
 only allows number (can use autoclean to only allow correct input)
 
 ```html
-<input type="text" class="date" data-format="dd.mm y"/>
+<input type="text" class="number"/>
+```
+
+## integer
+only allows integers - numbers without comma (can use autoclean to only allow correct input)
+
+```html
+<input type="text" class="integer"/>
 ```
 
 ## date
