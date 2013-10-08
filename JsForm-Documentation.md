@@ -89,3 +89,7 @@ When retrieving/setting data, jsForm will generate events that can be handled to
 
 ## .on("validate")
 Before a form field is queried for data, the validate event is thrown to it. Using this you can preprocess the value and/or set the invalid class on the field. 
+
+# further information
+* [Ajax-Usage](Ajax-Usage) see how to transmit the object using ajax
+* [jQuery Ajax API](http://api.jquery.com/category/ajax/)
