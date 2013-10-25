@@ -48,6 +48,7 @@ A collection needs two tags: a wrapper with the collection marker, and a contain
 
 <div class="collection" data-field="data.simplearray"> <!-- the wrapper for a simple array field -->
 	<div>
+		<span class="field">simplearray.$idx</span>
 		<input name="simplearray."/> <!-- since there are no "fields" in a simple type - just reference without a real name (stop at .) -->
 	</div>
 </div>
@@ -74,6 +75,16 @@ Note: it does not matter what kind of tags are used for wrapper/container. It ca
 ```
 
 Note: you can have controls to change the sorting. These work only if sorttype=Number and if it is sorted ascending because it will automatically overwrite the given sort-field with an ascending position value (1st element=0)
+
+## Special fieldnames
+
+You can show the "index" of each entry within a collection by using [nameOfCollection].$idx:
+
+```html
+<div class="collection sort" data-field="data.groups">
+     <div>Group <span class="field">groups.$idx</span>: <span class="field">groups.name</span></div>
+</div>
+```
 
 ## Collection Editing
 
