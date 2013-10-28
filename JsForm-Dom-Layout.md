@@ -206,12 +206,12 @@ The rest is handled by the form framework. It will create a new duplicate of the
 Conditionals allow to hide parts of a form depending if a field exist (exists means non-null, for number > 0, and if boolean non-false).
 
 This can be done by setting the clas conditional and specifying the fields to check in the data-show (meaning: show the dom element if any of the given fields exist) or data-hide (meaning: hide if any of the fields exists).
-´´´html
+```html
   <input type="checkbox" name="data.active"/> activate Age<br/>
   <div class="conditional" data-show="data.active">
 		Age: <input name="data.age" class="number"/><br/>
   </div>
-´´´
+```
 
 Note: this also works "life"
 
@@ -219,12 +219,15 @@ Note: this also works "life"
 
 For some thge defualt condition will not suffice, so you can specify a callback function passed in the options and referenced through the data-eval:
 
-´´´html
+```html
   <div class="conditional" data-eval="myCustomCondition">
 		Age: <input name="data.age" class="number"/><br/>
   </div>
-´´´
-´´´javascript
+```
+
+And the script:
+
+```javascript
 $("form").jsForm({
    conditionals: {
      /**
@@ -239,7 +242,7 @@ $("form").jsForm({
      }
    }
 });
-´´´
+```
 
 Note: when working like this, you have to manually evaluate or specify the fields you want to work with. the dat aobject isthe WHOLE data object passed to the fill method
 
