@@ -249,6 +249,32 @@ Note: when working like this, you have to manually evaluate or specify the field
 
 ## Object Handling
 
+### Object from select box
+
+Sometimes you want to select an existing object from a select box (i.e. selecting a group object for a user).
+
+To accomplish this you need to pre-process the select options and append a pojo-data object. This will then be used in the resulting object:
+
+```html
+<select class="object" data-key="id" name="data.group" id="myObjSelect">
+  <option data-mine='{"id":1,"name":"test1"}'>test1</option>
+  <option data-mine='{"id":2,"name":"test2"}'>test2</option>
+</select>
+```
+The data-key attribute gives the name of the "key" attribute to use. if not given, jsForm assumes "id".
+
+Note: You can also create the options via ajax. In this case the information is in the html (i.e. prerendered using php)
+
+```javascript
+$(function(){
+  // preload/process the select
+  $("#myObjSelect option").each(function(){
+    $(this).data().pojo = JSON.parse($(this).attr("data-mine"));
+  });
+});
+```
+
+
 ### Single object in input field
 It is also possible to fill just a single input field with data from a complex object. This is especially useful, when you have a sub-object and want to select/change it using i.e. an autocomplete control.
 
