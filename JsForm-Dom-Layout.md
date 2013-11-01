@@ -261,7 +261,7 @@ To accomplish this you need to pre-process the select options and append a pojo-
   <option data-mine='{"id":2,"name":"test2"}'>test2</option>
 </select>
 ```
-The data-key attribute gives the name of the "key" attribute to use. if not given, jsForm assumes "id".
+The **data-key** attribute gives the name of the "key" attribute to use. if not given, jsForm assumes "id".
 
 Note: You can also create the options via ajax. In this case the information is in the html (i.e. prerendered using php)
 
