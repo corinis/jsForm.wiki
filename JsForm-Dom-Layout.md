@@ -21,6 +21,7 @@ Following form fields are supported:
 | percent       | the number in the input will be treated as as percentage. When displaying the actual number shown is the saved number*100: shown: 30 -> saved 0.3      |
 | emptynull     | whitespace/empty will be a "null" in json  |
 | blob          | used with type="file" - in json: base64    |
+| jsobject      | this means the input actually contains a jsobject (in data.pojo). it will be used as-is |
 | object        | uses the pattern in data-display to render the input field based on the object. on get this will retrieve the $(this).data("pojo") object instead of looking at the value  |
 | transient     | use this to ignore the value when calling get |
 | bool          | used for select boxes when holding a boolean value |
