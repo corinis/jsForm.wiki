@@ -22,6 +22,15 @@ $("#myForm").jsForm({
 	 * This is discouraged especially when you have tabs or similar elements in your form.
 	 */
 	validateHidden: true
+	/**
+	 * skip empty values when getting an object
+	 */
+	skipEmpty: false,
+	/**
+	 * an object with callback functions that act as pre-processors for data fields (class=object).
+	 * ie. { idFilter: function(data){return data.id} } 
+	 */
+	processors: null
 })
 ```
 
