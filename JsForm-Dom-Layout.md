@@ -22,7 +22,7 @@ Following form fields are supported:
 | emptynull     | whitespace/empty will be a "null" in json  |
 | blob          | used with type="file" - in json: base64    |
 | jsobject      | this means the input actually contains a jsobject (in data.pojo). it will be used as-is |
-| object        | uses the pattern in data-display to render the input field based on the object. on get this will retrieve the $(this).data("pojo") object instead of looking at the value  |
+| object        | uses the pattern in data-display to render the input field based on the object. on get this will retrieve the $(this).data("pojo") object instead of looking at the value. In addition you set a data-processor name that will look for a processor before filling the field (see configuration options) |
 | transient     | use this to ignore the value when calling get |
 | bool          | used for select boxes when holding a boolean value |
 | conditinal    | allows hiding dom elements based on the fields defined in data-show/data-hide |
