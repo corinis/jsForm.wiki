@@ -27,10 +27,20 @@ $("#myForm").jsForm({
 	 */
 	skipEmpty: false,
 	/**
+	 * an object with callback functions that act as renderer for data fields (class=object).
+	 * ie. { infoRender: function(data){return data.id + ": " + data.name} } 
+	 */
+	renderer: null,
+	/**
 	 * an object with callback functions that act as pre-processors for data fields (class=object).
 	 * ie. { idFilter: function(data){return data.id} } 
 	 */
-	processors: null
+	processors: null,
+	/**
+	 * optional array of elements that should be connected with the form. This
+	 * allows the splitting of the form into different parts of the dom.
+	 */
+	connect: null
 })
 ```
 
