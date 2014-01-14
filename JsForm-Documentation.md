@@ -18,10 +18,16 @@ $("#myForm").jsForm({
 	 */
 	prefix: "data",
 	/**
+	 * set to null to discourage the tracking of "changed" fields. 
+	 * Disabling this will increase performance, but disabled the "changed" functionality.
+	 * his will add the given css class to changed fields.
+	 */
+	trackChanges: "changed",
+	/**
 	 * set to false to only validate visible fields. 
 	 * This is discouraged especially when you have tabs or similar elements in your form.
 	 */
-	validateHidden: true
+	validateHidden: true,
 	/**
 	 * skip empty values when getting an object
 	 */
@@ -68,10 +74,10 @@ $("#reload").click(function(){
 });
 ```
 ## jsForm("clear")
-Calling this will clear the given form.
+Calling this will clear the given form. This will not clear the internal object,but just the form fields.
 
 ```javascript
-$("#clear").click(functin(){
+$("#clear").click(function(){
 	$("#details").jsForm("clear");
 });
 ```
@@ -87,8 +93,13 @@ $("#reset").click(functin(){
 });
 ```
 
-## jsForm("equals", data)
-Compare the current content/object of the jsForm with anotherobject. 
+## jsForm("changed")
+In order for this to work, the form must have config.trackChanges = true. Each field changed will get the class "changed" and the call of this function will return true.
+
+## jsForm("equals", data[, "idField"])
+Compare the current content/object of the jsForm with another object. This will create the object out of the current form and will then do  direct compare of all fields. 
+
+You can optionally set an "idField" if you want sub-object to be compared only by their id (ie: data.subobj.id). This should be used when working with subobjects that are filled using an autocomplete or a selectbox where the whole object is added to the form, but the fields in them are not changed (foreign key)
 
 
 ```javascript
