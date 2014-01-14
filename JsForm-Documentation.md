@@ -65,6 +65,8 @@ alert(JSON.stringify($("#details").jsForm("get"), null, " "));
 ## jsForm("fill", data)
 Fill the form based on a given data object. This will clear all fields before fillung and will call a revalidation of all fields.
 
+Note that a fill will reset the form compleely and also (re-)apply the "changed" functionality.
+
 ```javascript
 $("#reload").click(function(){
 	// get updated data from the json
