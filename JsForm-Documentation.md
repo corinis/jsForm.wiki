@@ -98,6 +98,8 @@ $("#reset").click(functin(){
 ## jsForm("changed")
 In order for this to work, the form must have config.trackChanges = true. Each field changed will get the class "changed" and the call of this function will return true.
 
+Only the actual value of the input is being used for comparison - so changes that ar enot represented in the value are not counted (i.e. when you change the "pojo" data).
+
 ## jsForm("equals", data[, "idField"])
 Compare the current content/object of the jsForm with another object. This will create the object out of the current form and will then do  direct compare of all fields. 
 
