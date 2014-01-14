@@ -46,8 +46,13 @@ $("#myForm").jsForm({
 	 * optional array of elements that should be connected with the form. This
 	 * allows the splitting of the form into different parts of the dom.
 	 */
-	connect: null
-})
+	connect: null,
+	/**
+	 * The class used when calling preventEditing. This will replace all
+	 * inputs with a span with the given field
+	*/
+	viewClass: "value"
+});
 ```
 
 Note: the default prefix is "data" all fields are accessed through html using the prefix and
@@ -99,6 +104,11 @@ $("#reset").click(functin(){
 In order for this to work, the form must have config.trackChanges = true. Each field changed will get the class "changed" and the call of this function will return true.
 
 Only the actual value of the input is being used for comparison - so changes that ar enot represented in the value are not counted (i.e. when you change the "pojo" data).
+
+## jsForm("preventEditing" [, {boolean}force])
+uses form element and replaces them with "spans" that contain the actual content.
+The original "inputs" are hidden. The optional force parameter allows to disable directly, otherwise each call will toggle form fields/spans.
+
 
 ## jsForm("equals", data[, "idField"])
 Compare the current content/object of the jsForm with another object. This will create the object out of the current form and will then do  direct compare of all fields. 
