@@ -99,9 +99,14 @@ $(function(){
        "shortDateFormat": "M/d/yy"
      },
      number: {
-       "format": "#,##0.###",
-       "groupingSeparator": ",",
-       "decimalSeparator": "."
+       "format": "#.##0,###",
+       "groupingSeparator": ".",
+       "decimalSeparator": ","
+     },
+     currency: {
+       "prefix": "$ ",
+       "suffix": "",
+       "fractionDigits": 2
      }
    });
 });
@@ -122,10 +127,16 @@ $(function(){
        "shortDateFormat": "dd.MM.yy"
      },
      number: {
-       "format": "#.##0,###",
+       "format": "#,##0.###",
        "groupingSeparator": ",",
        "decimalSeparator": "."
-     }
+      },
+      currency: {
+	 "prefix": "",
+	 "suffix": " €",
+	 "fractionDigits": 2
+      }
+
    });
 });
 ```
