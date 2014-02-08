@@ -66,6 +66,13 @@ fields matching the given prefix and update the existing data object.
 ```javascript
 alert(JSON.stringify($("#details").jsForm("get"), null, " "));
 ```
+## jsForm("getData")
+Get the data object used as a base for get().
+Note that modifying this directly might result into unwanted results when working with some functions that rely on this object.
+
+## jsForm("preventEditing", [true|false])
+uses form element and replaces them with "spans" that contain the actual content. the original "inputs" are hidden. If the parameter is missing, this funciton will automatically toggle.
+
 
 ## jsForm("fill", data)
 Fill the form based on a given data object. This will clear all fields before fillung and will call a revalidation of all fields.
@@ -134,6 +141,6 @@ When retrieving/setting data, jsForm will generate events that can be handled to
 ## .on("validate")
 Before a form field is queried for data, the validate event is thrown to it. Using this you can preprocess the value and/or set the invalid class on the field. 
 
-# further information
+# Further Information
 * [Ajax-Usage](Ajax-Usage) see how to transmit the object using ajax
 * [jQuery Ajax API](http://api.jquery.com/category/ajax/)
