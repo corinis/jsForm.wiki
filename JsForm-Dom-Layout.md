@@ -25,7 +25,7 @@ Following form fields are supported:
 | object        | uses the pattern in data-display or the render function in data-render to render the input field based on the object. On get jsForm will retrieve the $(this).data("pojo") object instead of looking at the value. In addition you set a data-processor name that will look for a processor before filling the field (see configuration options) - the processor can also be applied directly in the jquery data().processor value. you can add hidden inputs with the object class as well and they will be filled |
 | transient     | use this to ignore the value when calling get |
 | bool          | used for select boxes when holding a boolean value |
-| conditinal    | allows hiding dom elements based on the fields defined in data-show/data-hide |
+| conditional   | allows hiding dom elements based on the fields defined in data-show/data-hide |
 
 You can also add date and number formatting and internationalization - see https://github.com/corinis/jsForm/wiki/Controls for more information,
 
@@ -296,7 +296,7 @@ So if you want to delete the object on the field, just clear the pojo data:
 
 ### Custom formatting in input field
 
-Instead of using the default display method, you can also use your own (i.e. to print the whole kjson object as string for editing):
+Instead of using the default display method, you can also use your own (i.e. to print the whole json object as string for editing):
 
 ```html
 <textarea class="object" name="objects." ></textarea>
