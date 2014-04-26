@@ -107,7 +107,28 @@ specific classes to tags within the collection:
 
 **If you omit the "tbody" and add the collection directly in the table, it will not work in i.e. firefox, because firefox automatically adds the tbody element!**
 
-### Collection controls
+### Initial Values
+you might want to have initial values to prefilll a new collection entry. To do this you can set the data-prefill attribute:
+
+```html
+...
+	<tbody class="collection" data-field="data.tasks" data-prefill='{"closeDate":null,"name":"open"}'>
+...
+```
+
+You can also use javascript to set the prefill data attribute or even have a function call:
+
+```html
+	<tbody class="collection" data-field="data.tasks" id="taskCollection">
+```
+```javascript
+$("#taskCollection").data().prefill = function(obj, $line) {
+	obj.name = 'open';
+	obj.closeDate = new Date().getTime() + 24*3600*1000;  // close by tomorrow
+}
+```
+
+### Collection Controls
 
 * class="delete": any element with this class within the container will get a click event that removes the current element. 
 * class="add" data-field="data.collection": any element OUTSIDE of the wrapper with the class add will act as a trigger 
