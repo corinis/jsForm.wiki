@@ -112,7 +112,7 @@ you might want to have initial values to prefilll a new collection entry. To do 
 
 ```html
 ...
-	<tbody class="collection" data-field="data.tasks" data-prefill='{"closeDate":null,"name":"open"}'>
+	<tbody class="collection" data-field="data.tasks" data-prefill='{"state":"open"}'>
 ...
 ```
 
@@ -123,8 +123,8 @@ You can also use javascript to set the prefill data attribute or even have a fun
 ```
 ```javascript
 $("#taskCollection").data().prefill = function(obj, $line) {
-	obj.name = 'open';
-	obj.closeDate = new Date().getTime() + 24*3600*1000;  // close by tomorrow
+	obj.state = 'open';
+	obj.dueDate = new Date().getTime() + 24*3600*1000;  // close by tomorrow
 }
 ```
 
