@@ -56,9 +56,9 @@ A collection needs two tags: a wrapper with the collection marker, and a contain
 </div>
 ```
 
-Note: it does not matter what kind of tags are used for wrapper/container. It can be ul/li, tbody/tr, div/span. It is just
-	important to note, that only the FIRST CHILD of the wrappter is used as collection. If you have multiple elements,
-	they will be ignored.
+Note: it does not matter what kind of tags are used for wrapper/container. It can be ul/li, tbody/tr, div/span. 
+
+**IMPORTANT: If you want to get data edited within a collection you must make sure that there is only ONE DIRECT CHILD after the collection, otherwise JsForm cannot generate the correct object structure.**
 
 ## Collection Sorting
 
