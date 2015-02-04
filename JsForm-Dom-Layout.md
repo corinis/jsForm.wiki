@@ -20,6 +20,7 @@ Following form fields are supported:
 | integer       | will be converted to a number in json      |
 | percent       | the number in the input will be treated as as percentage. When displaying the actual number shown is the saved number*100: shown: 30 -> saved 0.3      |
 | emptynull     | whitespace/empty will be a "null" in json  |
+| array         | used with data-array="0" to allow creating simple arrays    |
 | blob          | used with type="file" - in json: base64    |
 | jsobject      | this means the input actually contains a jsobject (in data.pojo). it will be used as-is. |
 | object        | uses the pattern in data-display or the render function in data-render to render the input field based on the object. On get jsForm will retrieve the $(this).data("pojo") object instead of looking at the value. In addition you set a data-processor name that will look for a processor before filling the field (see configuration options) - the processor can also be applied directly in the jquery data().processor value. you can add hidden inputs with the object class as well and they will be filled |
@@ -295,6 +296,16 @@ The **data-key** attribute gives the name of the "key" attribute to use. If not 
 
 Note: You can also create the options via ajax. In this case the information is in the html (i.e. prerendered using php)
 
+### Array filling
+If you want to fill an array of values (i.e. a date range _{ closeDate: [ "from", "to"] }_ ) you can use a pattern like this:
+
+```html
+<input name="data.closeDate" data-array="0" class="array date dateFilter"/>-<input name="data.closeDate" data-array="1" class="array date dateFilter"/>
+```
+* data-array: defines the array index (starting with 0)
+* class="array": marks the field as part of an array
+
+date and dateFilter are optional formatting classes.
 
 ### Single object in input field
 It is also possible to fill just a single input field with data from a complex object. This is especially useful, when you have a sub-object and want to select/change it using i.e. an autocomplete control.
