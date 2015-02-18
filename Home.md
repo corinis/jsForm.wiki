@@ -1,5 +1,7 @@
 * [Dom Layout](https://github.com/corinis/jsForm/wiki/JsForm-Dom-Layout)
 * [API Documentation](https://github.com/corinis/jsForm/wiki/JsForm-Documentation)
+ - [Collections](https://github.com/corinis/jsForm/wiki/Collections)
+ - [Collections Multiselect](https://github.com/corinis/jsForm/wiki/Collection-Selection)
 * [Common Patterns](https://github.com/corinis/jsForm/wiki/Patterns)
 * [Form Controls and Validation](https://github.com/corinis/jsForm/wiki/Controls)
  - [Tree Control](https://github.com/corinis/jsForm/wiki/Tree)
