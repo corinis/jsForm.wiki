@@ -1,4 +1,3 @@
-# Collections
 A collection can contain either primitives (i.e. String, Number) or whole object structures. These have to be handled in the ui and the data structures.
 
 A collection needs two tags: a wrapper with the collection marker, and a container that is used as template.
@@ -132,57 +131,3 @@ You can use drag'n drop using http://jqueryui.com/sortable/ . To enable this sim
 ```
 
 Note: The options for the sortable controll will be read from the "data-reorder" element. 
-
-## Collection Selection (i.e. autocomplete)
-Quite often you do not simply want to create a new element within a collection, but rather have an autocomplete control that allows to select an element from the database which you want to add.
-
-This can be accomplished by using the "insert" control and events:
-
-```html
-<table>
-<tbody class="collection" data-field="data.users">
-	<tr>
-		<td><span class="ui-icon ui-icon-minusthick delete"></span></td>
-		<td>
-			<span class="field">users.userName</span>
-		</td>
-	</tr>
-</tbody>
-</table>
-<div class="button insertAction" data-field="data.users" style="float:right"><span class="ui-icon ui-icon-pencil"></span></div>
-Add: <input id="userSelectionAutcomplete" class="insert" data-field="data.users"/>
-```
-
-The logic behind this control is similar to the normal collection. In this case the collection template (the "tr") will be filled with the data object returned by the autocomplete. The autocomplete itself is just the standard jquery ui [autocomplete](http://jqueryui.com/autocomplete/) which will trigger a predefined event:
-
-```javascript
-$("#userSelectionAutcomplete").autocomplete({
-	source: function( request, response ) {
-		$.ajax({
-			url: "../ajax/findUser" ,
-			dataType: "json",
-			type: "POST",
-			contentType: "application/x-www-form-urlencoded; charset=UTF-8",
-			data: "q=" + encodeURIComponent(request.term),
-			success: function( data ) {
-				// set a custom response object based on the json array
-				response( $.map( data, function( item ) {
-					return !item?null:{
-						label: item.userName,
-						value: item
-					};
-				}));
-			}
-		});
-	},
-	minLength: 2,
-	select: function( event, ui ) {
-		// trigger the form insert functionality
-		$(this).trigger("insert", [ui.item.value]);
-		// reset value
-		$(this).val("");
-		return false;
-	}	
-});
-```
-The rest is handled by the form framework. It will create a new duplicate of the template (in this case a new 'tr'), fill it with data from the selected object and make sure it is serialized with all data in the final object. You can even use input fields to modify fields on the selected element.
