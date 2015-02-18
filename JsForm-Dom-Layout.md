@@ -25,6 +25,7 @@ Following form fields are supported:
 | jsobject      | this means the input actually contains a jsobject (in data.pojo). it will be used as-is. |
 | object        | uses the pattern in data-display or the render function in data-render to render the input field based on the object. On get jsForm will retrieve the $(this).data("pojo") object instead of looking at the value. In addition you set a data-processor name that will look for a processor before filling the field (see configuration options) - the processor can also be applied directly in the jquery data().processor value. you can add hidden inputs with the object class as well and they will be filled |
 | transient     | use this to ignore the value when calling get |
+| selectcollection | allow filling a collection by selecting the values |
 | bool          | used for select boxes when holding a boolean value |
 | conditional   | allows hiding dom elements based on the fields defined in data-show/data-hide |
 
