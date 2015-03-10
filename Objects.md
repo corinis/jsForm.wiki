@@ -2,7 +2,7 @@
 
 ```html
 <!-- output as: "12 - Somename" -->
-<input class="object" data-diaply="id,'-',name"/>
+<input class="object" data-diaply="id,'-',name" name="data.user"/>
 ```
 
 The pattern in data-display or the render function in data-render to render the input field based on the object.
