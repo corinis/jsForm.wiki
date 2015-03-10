@@ -21,9 +21,10 @@ Following form fields are supported:
 | percent       | the number in the input will be treated as as percentage. When displaying the actual number shown is the saved number*100: shown: 30 -> saved 0.3      |
 | emptynull     | whitespace/empty will be a "null" in json  |
 | array         | used with data-array="0" to allow creating simple arrays    |
+| [collection](https://github.com/corinis/jsForm/wiki/Collections)      | collection handline | 
 | blob          | used with type="file" - in json: base64    |
 | jsobject      | this means the input actually contains a jsobject (in data.pojo). it will be used as-is. |
-| object        | uses the pattern in data-display or the render function in data-render to render the input field based on the object. On get jsForm will retrieve the $(this).data("pojo") object instead of looking at the value. In addition you set a data-processor name that will look for a processor before filling the field (see configuration options) - the processor can also be applied directly in the jquery data().processor value. you can add hidden inputs with the object class as well and they will be filled |
+| [object](https://github.com/corinis/jsForm/wiki/Objects)        | uses the pattern in data-display or the render function in data-render to render the input field based on the object.  |
 | transient     | use this to ignore the value when calling get |
 | selectcollection | allow filling a collection by selecting the values |
 | bool          | used for select boxes when holding a boolean value |
