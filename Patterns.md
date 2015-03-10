@@ -3,17 +3,20 @@ Some formatting patterns that occur fairly often:
 # boolean handling
 You can always use a checkbox, but it is often nices to use a combo box:
 
+```html
     <label><span>Enabled</span>
     	<select name="data.enabled" class="bool">
     		<option value="true">yes</option><option value="false">no</option>
     	</select>
     </label>
+```
 
 # default value for collections
 When adding a new collection using the collection controls, you might want to set some default values. This is best accomblished by using the "addCollection" event.
 
 For example we have a colleciton named "tasks" with a select box that shows some values (open/closed) we simply add a handler to it:
 
+```html
 	<tbody class="collection" id="taskList" data-field="data.tasks">
 		<tr><td>
 			<select name="tasks.state">
@@ -22,6 +25,7 @@ For example we have a colleciton named "tasks" with a select box that shows some
 			</select>
 		</td></tr>
 	</tbody>
+```
 
 And based on this we can add the following code:
 
@@ -82,3 +86,28 @@ $("#userSelectionAutcomplete").autocomplete({
 });
 ```
 The rest is handled by the form framework. It will create a new duplicate of the template (in this case a new 'tr'), fill it with data from the selected object and make sure it is serialized with all data in the final object. You can even use input fields to modify fields on the selected element.
+
+# Array of String <-> Comma Separated Input
+
+also see: [Objects](https://github.com/corinis/jsForm/wiki/Objects)
+
+If you have a list of strings, which do not need any special handling (like autocomplete), but just simple inserting, you can use the event methods to fill and structure it again when editing:
+
+```html
+   <input name="data.types" class="object commajoined"/>
+```
+
+```javascript
+	// join the string with a comma between each entry 
+	$(".commajoined").on("fill",function(){
+		$(this).val($(this).data("pojo").join(","));
+	});
+
+	// when editing write the pojo-array by splitting the val
+	$(".commajoined").keyup(function(){
+                $(this).data().pojo = $(this).val().split(",");
+	});
+
+```
+
+
