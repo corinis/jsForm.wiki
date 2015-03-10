@@ -1,3 +1,13 @@
+# Default handline
+
+```html
+<!-- output as: "12 - Somename"
+<input class="object" data-diaply="id,'-',name"/>
+```
+
+The pattern in data-display or the render function in data-render to render the input field based on the object.
+
+On get jsForm will retrieve the $(this).data("pojo") object instead of looking at the value. In addition you set a data-processor name that will look for a processor before filling the field (see configuration options) - the processor can also be applied directly in the jquery data().processor value. you can add hidden inputs with the object class as well and they will be filled
 
 # Object from Checkbox
 If you want to set an object in a checkbox simply add a data-obj attribute with the json you want instead of the value. 
