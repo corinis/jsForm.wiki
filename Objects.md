@@ -1,7 +1,7 @@
 # Default handline
 
 ```html
-<!-- output as: "12 - Somename"
+<!-- output as: "12 - Somename" -->
 <input class="object" data-diaply="id,'-',name"/>
 ```
 
