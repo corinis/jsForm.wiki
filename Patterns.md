@@ -87,6 +87,23 @@ $("#userSelectionAutcomplete").autocomplete({
 ```
 The rest is handled by the form framework. It will create a new duplicate of the template (in this case a new 'tr'), fill it with data from the selected object and make sure it is serialized with all data in the final object. You can even use input fields to modify fields on the selected element.
 
+# Single field with autocomplete
+This is very similar to a collection (see above). The only change is in the "select" trigger:
+
+```javascript
+...
+	select: function( event, ui ) {
+		// set the new value
+		$(this).data().pojo = ui.item.value;
+                // render the new text
+		$(this).change();
+		return false;
+	}	
+...
+```
+
+
+
 # Array of String <-> Comma Separated Input
 
 also see: [Objects](https://github.com/corinis/jsForm/wiki/Objects)
