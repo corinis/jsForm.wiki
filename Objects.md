@@ -53,6 +53,13 @@ So if you want to delete the object on the field, just clear the pojo data:
  });
 ```
 
+If you want to fill the field yourself with an object use:
+```javascript
+   $("input[name='data.owner']").data().pojo = myObj;
+   $("input[name='data.owner']").change();
+```
+the "change" will trigger a re-rendering using the given template and the new "myObj".
+
 # Custom formatting in input field
 
 Instead of using the default display method, you can also use your own (i.e. to print the whole json object as string for editing):
