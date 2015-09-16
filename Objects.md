@@ -23,16 +23,6 @@ The **data-key** attribute gives the name of the "key" attribute to use. If not 
 
 Note: You can also create the options via ajax. In this case the information is in the html (i.e. prerendered using php)
 
-### Array filling
-If you want to fill an array of values (i.e. a date range _{ closeDate: [ "from", "to"] }_ ) you can use a pattern like this:
-
-```html
-<input name="data.closeDate" data-array="0" class="array date dateFilter"/>-<input name="data.closeDate" data-array="1" class="array date dateFilter"/>
-```
-* data-array: defines the array index (starting with 0)
-* class="array": marks the field as part of an array
-
-date and dateFilter are optional formatting classes.
 
 ### Single object in input field
 It is also possible to fill just a single input field with data from a complex object. This is especially useful, when you have a sub-object and want to select/change it using i.e. an autocomplete control.
