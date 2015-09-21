@@ -124,7 +124,45 @@ If you have a list of strings, which do not need any special handling (like auto
 	$(".commajoined").keyup(function(){
                 $(this).data().pojo = $(this).val().split(",");
 	});
-
 ```
 
 
+# TagIt and arrays 
+Using [Tag-It](https://github.com/aehlke/tag-it/) you can have a pretty nice control for categories. These are normally saved as either comma separated values or an array. 
+
+Working with an array is a little tricky, but not so hard in the end. 
+
+In this example the data is stored in an array of strings which is in the "pojo" data of the field.
+
+
+```javascript
+// enable tag-control
+$("input[name='data.categories']", $detail).each(function() {
+	$(this).on("fill",function(){
+		// remove all tags (from a previous fill)
+		$(this).tagit("removeAll");
+		// check if we have data on this field
+		if($(this).data().pojo) {
+			$(this).val($(this).data("pojo").join(","));
+			var $cats = $(this);
+			// the data is on the pojo, call tagit for each
+			$.each($(this).data().pojo, function(el) {
+				$cats.tagit("createTag", this);
+			});
+		} else {
+			$(this).val("");
+		}
+		// set "orig" value to avoid triggering changed event
+		$(this).data().orig = $(this).val()
+	});
+ 	// split the value to create the array of strings
+	$(this).on("change",function(){
+		$(this).data().pojo = $(this).val().split(","); 
+	});
+
+	// add tagit
+	$(this).tagit({
+		allowSpaces: true,
+		placeholderText: $(this).attr("title"),
+		});
+});
