@@ -55,11 +55,12 @@ $detail.dialog({
 
 When the dialog is converted to full screen the button-pane and the header will be hidden and instead a combined header created that looks like:
 
+```
 .---.-----------------.---------------.
 | < | Dialog Title    | |OK| |ACTION| |
 .---.-----------------.---------------.
 | ...
-
+```
 
 ## responsive
 
