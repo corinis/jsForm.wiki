@@ -166,3 +166,14 @@ $("input[name='data.categories']", $detail).each(function() {
 		placeholderText: $(this).attr("title"),
 		});
 });
+
+# Adding a datetime picker to fields in a collection
+
+```
+$(".collection", $detail).on("postAddCollection", function(ev, line, data){
+	$(".datetime", line).datetimepicker({
+		lang: "de",
+		step: 15
+	});
+});
+```
