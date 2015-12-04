@@ -116,7 +116,6 @@ $(".collection").on("postAddCollection", function(ev, line, data) {
    // do something after an element has been rendered
    $(line).find("input[name='title']").focus();
 });
-
 ```
 
 ### Edit collection sorting
@@ -131,3 +130,20 @@ You can use drag'n drop using http://jqueryui.com/sortable/ . To enable this sim
 ```
 
 Note: The options for the sortable controll will be read from the "data-reorder" element. 
+
+
+## collection events
+
+There are a few events you can bind on in the collection.
+
+* addCollection: data is not yet filled with anything (allows to edit either the dom or data object)
+* postAddCollection: after the data is appended and filled
+* deleteCollection: when an element is removed
+
+Note: The event is not triggered on the form, but rather on the actual class="collection" entity.
+
+```
+$(".collection", $detail).on("postAddCollection", function(ev, line, data){
+   alert("added new collection");
+});
+```
