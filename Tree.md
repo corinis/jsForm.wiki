@@ -18,7 +18,7 @@ It is jquery-ui compatible (actually relies on it)
 
 Javascript:
 ```javascript
-var data ={
+var data = [{
   name: "root",
   children: [
   {name: "child"},
@@ -27,7 +27,8 @@ var data ={
     {name: "leaf"}
   ]}
   ]
-}
+}, { name: "root2" }];
+
 $("#myTree").tree({
 	open:true,
 	data: data
