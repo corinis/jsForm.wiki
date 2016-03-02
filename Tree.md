@@ -44,19 +44,35 @@ $("#myTree").tree({
 	 */
 	autoIcon: false,
 	/**
-	 * levels to open (true=all, false=none, number: level)
+	 * open all levels
 	 */
 	open: false,
-	
 	/**
-	 * field 
+	 * remember which part of the tree was open in a cookie (non-null = name of the cookie)
+	 */
+	remember: null,
+	/**
+	 * field used for id (only required for remembering which node was "open")
+	 */
+	id: null,
+	/**
+	 * field used as name, this can also be a function that renders the object
 	 */
 	name: "name",
-	title: null,
-	children: "children",
-	
 	/**
-	 * style
+	 * field used for title
+	 */
+	title: null,
+	/**
+	 * field to recurse into
+	 */
+	children: "children",
+	/**
+	 * set to true to allow multiple elements to be selected
+	 */
+	multiple: false,
+	/**
+	 * style when a node is active (null: disables activation)
 	 */
 	active: "ui-state-active",
 	hover: "ui-state-hover",
@@ -68,8 +84,32 @@ $("#myTree").tree({
 	data: null,
 	
 	/**
+	 * true to execute the loaddata automatically
+	 */
+	load: true,
+	
+	/**
+	 * callback function for data fetching
+	 */
+	loadData: null,
+	
+	/**
 	 * callback function when a node is selected
 	 */
-	select: null
-}
+	select: null,
+	/**
+	 * callback function when a node is double clicked
+	 */
+	dblclick: null,
+	
+	/**
+	 * callback function when a node is drag/dropped. if null drag/dropping is disabled
+	 */
+	drop: null,
+	/**
+	 * optional "root" target which will be visible when dragging starts
+	 */
+	rootTarget: '<ins class="ui-icon ui-icon-home"></ins><i>Root</i>'}
 ```
+
+# fill
