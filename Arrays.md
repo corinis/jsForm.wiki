@@ -21,3 +21,15 @@ Displaying array values is similar to the form:
 * class="array": marks the field as part of an array
 
 Note: if the array index does not exist, the span will stay empty
+
+# Array selection with checkboxes
+This is a special functionality with simple arrays (i.e. strings) and checkboxes.
+
+You have have a selection of predefined values that are toggle-able via checkboxes:
+
+```html
+<input type="checkbox" class="array" name="data.colors" value="red"/> Red
+<input type="checkbox" class="array" name="data.colors" value="green"/> Green
+<input type="checkbox" class="array" name="data.colors" value="blue"/> Blue
+```
+This will add/remove the values from the array, but not touch OTHER values (so if you have i.e. "yellow" in data.colors, it will not be touched).
