@@ -166,3 +166,12 @@ Delete a given row. This must be triggered on the "entry" element underneath the
 ```
   $("#mycollection tr.selected").trigger("delete");
 ```
+
+### sort
+
+Sort a given row. This must be triggered on the "entry" element underneath the collection (i.e. the tr under tbody):
+
+``` 
+  $("#mycollection tr.selected").trigger("sortUp");
+  $("#mycollection tr.selected").trigger("sortDown");
+```
