@@ -134,6 +134,7 @@ Note: The options for the sortable controll will be read from the "data-reorder"
 
 ## collection events
 
+### triggered from the collection
 There are a few events you can bind on in the collection.
 
 * addCollection: data is not yet filled with anything (allows to edit either the dom or data object)
@@ -146,4 +147,22 @@ Note: The event is not triggered on the form, but rather on the actual class="co
 $(".collection", $detail).on("postAddCollection", function(ev, line, data){
    alert("added new collection");
 });
+```
+### trigger the collection
+
+These allow custom controls to be used to execute common functions. Note that the events described above will be triggered in combination as well.
+
+#### add
+
+Creates a new row. The element this event needs to be triggered is the one with the "collection" atttribute
+```
+  $("#mycollection").trigger("add");
+```
+
+### delete
+
+Delete a given row. This must be triggered on the "entry" element underneath the collection (i.e. the tr under tbody):
+
+```
+  $("#mycollection tr.selected").trigger("delete");
 ```
