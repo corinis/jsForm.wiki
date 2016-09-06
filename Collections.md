@@ -122,15 +122,27 @@ $(".collection").on("postAddCollection", function(ev, line, data) {
 You can use drag'n drop using http://jqueryui.com/sortable/ . To enable this simply add "sortable" to the collection element:
 
 ```html
-<div class="collection sort sortable" data-field="data.groups" data-sort="priority" data-sortable='{"placeholder":"ui-state-highlight"}'>
+<div class="collection sort sortable" data-field="data.groups" data-sort="priority" 
+     data-sortable='{"placeholder":"ui-state-highlight"}'>
 <fieldset>
 	<legend>Group: <span class="field">groups.name</span></legend>
 </fieldset>
 </div>
 ```
 
-Note: The options for the sortable controll will be read from the "data-reorder" element. 
+Note: The options for the sortable control will be read from the "data-sortable" attribute. see [JqueryUI#sortable](https://api.jqueryui.com/sortable/).  The options must be json!!!
 
+Here an example with a handle:
+
+```html
+<ul class="collection sort sortable" data-field="data.groups" data-sort="priority" 
+     data-sortable='{"placeholder":"ui-state-highlight", "handle":".handle"}'>
+   <li>
+       <span class="action ui-icon ui-icon-arrowthick-2-n-s handle "></span>
+	Group: <span class="field">groups.name</span>
+   </li>
+</ul>
+```
 
 ## collection events
 
