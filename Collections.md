@@ -187,3 +187,14 @@ Sort a given row. This must be triggered on the "entry" element underneath the c
   $("#mycollection tr.selected").trigger("sortUp");
   $("#mycollection tr.selected").trigger("sortDown");
 ```
+## Templates
+
+Collections are handled by taking the content of the "collection" element as a template (sub-)DOM. It is stored away in the container element as "template" data. 
+
+You can post-initialisation modify it and all subsequent "adds" will use the new template:
+
+``` 
+  var template = $("#mycollection").data().template;
+  // now access the template as "root" for your dom operations:
+  $("span",template).addClass("highlight");
+```
