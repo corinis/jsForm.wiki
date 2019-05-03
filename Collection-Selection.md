@@ -37,15 +37,15 @@ This can be accomplished by defining a "data-obj" attribute of by using the jque
 
 ```html
 <table>
-        <tbody class="selectcollection" data-field="data.user">
-		<tr data-obj='{"id":1,"name":"user1"}'><td><input type="checkbox" name="user"/></td><td>User 1</td></tr>
-		<tr data-obj='{"id":2,"name":"user2"}'><td><input type="checkbox" name="user"/></td><td>User 2</td></tr>
+        <tbody class="selectcollection" data-field="data.user.group">
+		<tr data-obj='{"id":1,"name":"group1"}'><td><input type="checkbox" name="user.group"/></td><td>Group 1</td></tr>
+		<tr data-obj='{"id":2,"name":"group2"}'><td><input type="checkbox" name="user.group"/></td><td>Group 2</td></tr>
                 ...
         </tbody>
 </table>
 ```
 
-Note that the name of the checkbox input MUST be the same as the name of the field (in that case user).
+Note that the name of the checkbox input MUST be the same as the name of the field (in that case user.group) without the prefix (data.).
 
 # Object selection with css
 Instead of using a checkbox, it is also possible to just have a css applied when an entry is selected. 
