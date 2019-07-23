@@ -33,3 +33,11 @@ You have have a selection of predefined values that are toggle-able via checkbox
 <input type="checkbox" class="array" name="data.colors" value="blue"/> Blue
 ```
 This will add/remove the values from the array, but not touch OTHER values (so if you have i.e. "yellow" in data.colors, it will not be touched).
+
+This also works with objects attached to the inputs (directly or using '$(this).data().pojo'):
+
+```html
+<input type="checkbox" class="array object" name="data.colors" data-pojo='{"id":1,"value":"RED"}'/> Red
+<input type="checkbox" class="array object" name="data.colors" data-pojo='{"id":2,"value":"GREEN"}'/> Green
+<input type="checkbox" class="array object" name="data.colors" data-pojo='{"id":3,"value":"BLUE"}'/> Blue
+```
