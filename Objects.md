@@ -7,6 +7,14 @@ If you want to set an object in a checkbox simply add a data-obj attribute with 
 
 The **data-key** attribute gives the name of the "key" attribute to use. If not given, jsForm assumes "id".
 
+# Object in input (i.e. autocomplete)
+
+For rendering you can use the "data-display" attribute
+
+```html
+<input class="object" data-display="name" data-key="id" name="data.group" data-obj='{"id":1,"name":"test1"}'/>test1
+```
+
 # Object from Selectbox
 
 Sometimes you want to select an existing object from a select box (i.e. selecting a group object for a user).
