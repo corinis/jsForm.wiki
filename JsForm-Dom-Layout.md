@@ -25,6 +25,7 @@ Following form fields are supported:
 | blob          | used with type="file" - in json: base64    |
 | jsobject      | this means the input actually contains a jsobject (in data.pojo). it will be used as-is. |
 | [object](https://github.com/corinis/jsForm/wiki/Objects)        | uses the pattern in data-display or the render function in data-render to render the input field based on the object.  |
+| setObj        | using this on a field just sets the object |
 | transient     | use this to ignore the value when calling get |
 | selectcollection | allow filling a collection by selecting the values |
 | bool          | used for select boxes when holding a boolean value |
@@ -60,8 +61,7 @@ You can also generate the href attribute of links:
  <a href="prefix.field" class="field" data-prefix="http://somelink.com/load/" data-postfix="/info">Click Here</div>
 ```
 
-And the src attribute of images:
-
+Or the src attribute of images:
 
 ```html
  <img src="prefix.field" class="field" data-prefix="http://somelink.com/load/" data-postfix=".png"/>
@@ -70,6 +70,9 @@ And the src attribute of images:
 * data-prefix: will be prepended to the field
 * data-postfix: will be put after the field
 
+## setObj
+
+You can use the class setObj and it will set the "data().pojo" to the given element. This allows i.e. data lookups in events.
 
 # Conditional
 Conditionals allow to hide parts of a form depending if a field exist (exists means non-null, for number > 0, and if boolean non-false).
