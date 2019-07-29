@@ -33,13 +33,45 @@ Following form fields are supported:
 You can also add date and number formatting and internationalization - see https://github.com/corinis/jsForm/wiki/Controls for more information,
 
 # Display
+
+## Simple Value Display
+
 You can also just display any data by using an element with the class="field":
-* <span class="field">prefix.field</span>
+```html
+ <span class="field">prefix.field</span>
+```
 
 Note: the matching is in the content of the field. A name attribute will not work!
 
+## Html Rendering
 
-## Conditional
+If you use class=field on a div, it allows you display full html without escaping:
+```html
+ <div class="field">prefix.fieldWithHtmlTags</div>
+```
+
+Note: you can use class=noescape if you want html in a span!
+
+## Image/Links
+
+You can also generate the href attribute of links:
+
+```html
+ <a href="prefix.field" class="field" data-prefix="http://somelink.com/load/" data-postfix="/info">Click Here</div>
+```
+
+And the src attribute of images:
+
+
+```html
+ <img src="prefix.field" class="field" data-prefix="http://somelink.com/load/" data-postfix=".png"/>
+```
+
+* data-prefix: will be prepended to the field
+* data-postfix: will be put after the field
+
+
+# Conditional
 Conditionals allow to hide parts of a form depending if a field exist (exists means non-null, for number > 0, and if boolean non-false).
 
 This can be done by setting the clas conditional and specifying the fields to check in the data-show (meaning: show the dom element if any of the given fields exist) or data-hide (meaning: hide if any of the fields exists).
