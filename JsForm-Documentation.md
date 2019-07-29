@@ -42,6 +42,19 @@ $("#myForm").jsForm({
 	 * ie. { idFilter: function(data){return data.id} } 
 	 */
 	processors: null,
+        /**
+	 * dataHandler will be called for each field filled. 
+	 */
+	dataHandler: null, /*{
+		serialize: function(val, field, obj) {
+			if(field.hasClass("reverse"))
+				return val.reverse();
+		},
+		deserialize: function(val, field, obj) {
+			if(field.hasClass("reverse"))
+				return val.reverse();
+		}
+	    }*/
 	/**
 	 * optional array of elements that should be connected with the form. This
 	 * allows the splitting of the form into different parts of the dom.
@@ -51,7 +64,7 @@ $("#myForm").jsForm({
 	 * The class used when calling preventEditing. This will replace all
 	 * inputs with a span with the given field
 	*/
-	viewClass: "value"
+	viewClass: "jsfValue"
 });
 ```
 
@@ -67,8 +80,10 @@ fields matching the given prefix and update the existing data object.
 alert(JSON.stringify($("#details").jsForm("get"), null, " "));
 ```
 ## jsForm("getData")
-Get the data object used as a base for get().
+Get the data object used as a base for get() - without applying any changes made in the form.
+
 Note that modifying this directly might result into unwanted results when working with some functions that rely on this object.
+
 
 ## jsForm("preventEditing", [true|false])
 uses form element and replaces them with "spans" that contain the actual content. the original "inputs" are hidden. If the parameter is missing, this funciton will automatically toggle.
