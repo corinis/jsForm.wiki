@@ -70,7 +70,22 @@ Or the src attribute of images:
 * data-prefix: will be prepended to the field
 * data-postfix: will be put after the field
 
-## setObj
+# select
+Select boxes can either be pure lookup (i.e. select a string) or more complex object selections.
+
+## Object Selection
+In order to allow a correct object selection you need to specify a lookup field which will me matched.
+
+```html
+<select name="data.group" class="object" data-key="id">
+   <option data-pojo='{"id":1,value:"asdf"}'>some object</option>
+</select>
+```
+The data-pojo can also be set using `$("option").data().pojo = {};`
+
+
+
+# setObj
 
 You can use the class setObj and it will set the "data().pojo" to the given element. This allows i.e. data lookups in events.
 
