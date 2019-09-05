@@ -187,6 +187,17 @@ Sort a given row. This must be triggered on the "entry" element underneath the c
   $("#mycollection tr.selected").trigger("sortUp");
   $("#mycollection tr.selected").trigger("sortDown");
 ```
+
+### refresh
+
+When refresh is triggered, all fields within the row will be repainted. This will also trigger "postAddCollection". Triggering this only makes sense when the data associated with the row has been changed (the pojo replaced).
+
+```
+  $("#mycollection tr.selected").data().pojo = changedData;
+  $("#mycollection tr.selected").trigger("refresh");
+```
+
+
 ## Templates
 
 Collections are handled by taking the content of the "collection" element as a template (sub-)DOM. It is stored away in the container element as "template" data. 
