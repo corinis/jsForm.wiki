@@ -30,6 +30,8 @@ Following form fields are supported:
 | selectcollection | allow filling a collection by selecting the values |
 | bool          | used for select boxes when holding a boolean value |
 | conditional   | allows hiding dom elements based on the fields defined in data-show/data-hide |
+| templatefield | allows setting of a given attribute with a template string |
+
 
 You can also add date and number formatting and internationalization - see https://github.com/corinis/jsForm/wiki/Controls for more information,
 
@@ -55,6 +57,21 @@ Note: you can use class=noescape if you want html in a span!
 
 ## Image/Links
 
+### Templating
+
+Note: This is ONLY available if you have [hogan.js](https://twitter.github.io/hogan.js/) or [handlebars.js](https://handlebarsjs.com/)  included as well
+
+* class="templatefield"
+* data-attr: You can set "any" atttribute by specifying the name of the attribute in the data-attr 
+* data-template: you can access "cur" (current element in a repeatable) and "data" (the global data object) using mustache template (you can use either [[ or {{ as placeholder!)
+
+```html
+ <a href="#" class="templatefield" data-attr="href" data-tempalte="http://somelink.com/load/{{cur.id}}/{{cur.name}}">Click Here</div>
+```
+
+
+### Prefix/Postfix
+
 You can also generate the href attribute of links:
 
 ```html
@@ -69,6 +86,8 @@ Or the src attribute of images:
 
 * data-prefix: will be prepended to the field
 * data-postfix: will be put after the field
+
+
 
 # select
 Select boxes can either be pure lookup (i.e. select a string) or more complex object selections.
