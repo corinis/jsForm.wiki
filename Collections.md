@@ -175,8 +175,10 @@ Creates a new row. The element this event needs to be triggered is the one with 
 
 Creates a new row AND fills it with the given data:
 ```
-  $("#mycollection").trigger("insert", {type:"test", value:123} );
+  $("#mycollection").trigger("insert", [{type:"test", value:123}] );
 ```
+
+_Note:_ you need to create an array to add a data element (it's handled internally as an array of parameter)
 
 #### delete
 
