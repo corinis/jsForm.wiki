@@ -26,7 +26,7 @@ Following form fields are supported:
 | jsobject      | this means the input actually contains a jsobject (in data.pojo). it will be used as-is. |
 | [object](https://github.com/corinis/jsForm/wiki/Objects)        | uses the pattern in data-display or the render function in data-render to render the input field based on the object.  |
 | setObj        | using this on a field just sets the object |
-| transient     | use this to ignore the value when calling get |
+| transient     | use this to ignore the value when calling get (works on inputs and collections) |
 | selectcollection | allow filling a collection by selecting the values |
 | bool          | used for select boxes when holding a boolean value |
 | conditional   | allows hiding dom elements based on the fields defined in data-show/data-hide |
