@@ -171,7 +171,14 @@ Creates a new row. The element this event needs to be triggered is the one with 
   $("#mycollection").trigger("add");
 ```
 
-### delete
+#### insert
+
+Creates a new row AND fills it with the given data:
+```
+  $("#mycollection").trigger("insert", {type:"test", value:123} );
+```
+
+#### delete
 
 Delete a given row. This must be triggered on the "entry" element underneath the collection (i.e. the tr under tbody):
 
