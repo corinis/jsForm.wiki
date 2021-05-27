@@ -66,7 +66,9 @@ Note: This is ONLY available if you have [hogan.js](https://twitter.github.io/ho
 * data-template: you can access "cur" (current element in a repeatable) and "data" (the global data object) using mustache template (you can use either [[ or {{ as placeholder!)
 
 ```html
- <a href="#" class="templatefield" data-attr="href" data-tempalte="http://somelink.com/load/{{cur.id}}/{{cur.name}}">Click Here</div>
+ <a href="#" class="templatefield" data-attr="href" data-template="http://somelink.com/load/{{cur.id}}/{{cur.name}}">Click Here</a>
+
+ <img class="templatefield" data-attr="src" data-template="http://somelink.com/load/{{cur.id}}.png">
 ```
 
 
