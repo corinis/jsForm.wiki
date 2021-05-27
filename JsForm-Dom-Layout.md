@@ -63,10 +63,10 @@ Note: This is ONLY available if you have [hogan.js](https://twitter.github.io/ho
 
 * class="templatefield"
 * data-attr: You can set "any" atttribute by specifying the name of the attribute in the data-attr 
-* data-template: you can access **cur** (current element in a repeatable) and **data** (the global data object) using mustache template (you can use **[[..]]** or **{{...}}**as placeholder)
+* data-template: you can access **cur** (current element in a repeatable) and **data** (the global data object) using mustache template (you can use **[[** or **{{...}}**as placeholder)
 
 ```html
- <a href="#" class="templatefield" data-attr="href" data-template="http://somelink.com/load/[[data.id]]/[[data.name]]">Click Here</a>
+ <a href="#" class="templatefield" data-attr="href" data-template="http://somelink.com/load/{{data.id}}/{{data.name}}">Click Here</a>
 
  <div class="collection" data-field="data.imageList">
    <!-- cur references each element in data.imageList -->
