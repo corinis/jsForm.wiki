@@ -28,7 +28,8 @@ Following form fields are supported:
 | setObj        | using this on a field just sets the object |
 | transient     | use this to ignore the value when calling get (works on inputs and collections) |
 | selectcollection | allow filling a collection by selecting the values |
-| bool          | used for select boxes when holding a boolean value |
+| bool          | used for checkboxes/selectboxes when holding a boolean value (true/false) |
+| boolean       | used for select boxes when holding a boolean value which might be null/empty ("true"/"false"/"") |
 | conditional   | allows hiding dom elements based on the fields defined in data-show/data-hide |
 | templatefield | allows setting of a given attribute with a template string |
 
@@ -96,6 +97,31 @@ Or the src attribute of images:
 
 # select
 Select boxes can either be pure lookup (i.e. select a string) or more complex object selections.
+
+## Bool vs. Boolean
+
+Often you just want to check if a value is true or false:
+```html
+<select name="data.active class="bool">
+   <option value="true">YES</option>
+   <option value="false">no :(/option>
+</select>
+```
+
+With bool the default is "false" if not set or really false.
+
+Sometimes you want to force the user to actually enter something. In that case use "boolean":
+
+```html
+<select name="data.enabled class="boolean">
+   <option value="">Please select something</option>
+   <option value="true">YES</option>
+   <option value="false">no :(/option>
+</select>
+```
+
+you can use mandatory to force a selection.
+
 
 ## Object Selection
 In order to allow a correct object selection you need to specify a lookup field which will me matched.
