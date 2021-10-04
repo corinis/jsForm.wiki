@@ -25,12 +25,33 @@ only allows integers - numbers without comma (can use autoclean to only allow co
 ```
 
 ## date
-you can set the date-format by use the "data-format=''" attribute (java style)-
-
-You MUST add the jQuery Format Plugin v1.2 or higher to use this correctly (see http://www.asual.com/jquery/format/)
+you can set the date-format by use the "data-format=''" attribute (java style). Otherwise it uses internationalization.
 
 ```html
 <input type="text" class="date" data-format="dd.mm y"/>
+```
+
+## datetime
+
+```html
+<input type="text" class="datetime" />
+```
+
+## timespan / duration
+
+This will convert the entered timespan (i.e. 1:10.58) Minute, Seconds millisecnds
+
+```html
+<input type="text" class="timespan />
+```
+
+## humantime
+
+This will convert the entered duration in muman time into milliseconds (i.1. 5m -> 5 minutes).
+Note this is not accuratie, depending on the "range" smaller values will be removed(i.e. if you show hours, seconds are ignored)
+
+```html
+<input type="text" class="humantime />
 ```
 
 ## regexp
