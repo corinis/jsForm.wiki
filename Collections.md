@@ -166,14 +166,21 @@ These allow custom controls to be used to execute common functions. Note that th
 
 #### add
 
-Creates a new row. The element this event needs to be triggered is the one with the "collection" atttribute
+Creates a new row. 
+
+This has to be triggered on the element with the "collection" class (the display list).
 ```
   $("#mycollection").trigger("add");
+  $("#mycollection").trigger("add", [{id:12, name: "asdf"]);
 ```
+You can pass an object to the trigger which will be used to fill the new "row".
+
+_Note:_ you need to create an array to add a data element (it's handled internally as an array of parameter) the input requires the data-field attribute to know where to insert the new entry to
 
 #### insert
 
-Creates a new row AND fills it with the given data:
+Creates a new row AND fills it with the given data.
+This has to be triggered on the input field with the "insert" class **not the list**.
 ```
   $("#someinput").trigger("insert", [{type:"test", value:123}] );
 ```
