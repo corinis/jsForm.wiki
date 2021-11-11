@@ -149,12 +149,17 @@ $("#check").click(function(){
 	};
 });
 ```
+# JsForm Events
+
+## .on("filled")
+Triggered after the form is finished filling. This is a good place to do some gui post-processing 
 
 # Field Events
 When retrieving/setting data, jsForm will generate events that can be handled to apply special formatting or validation.
 
 ## .on("validate")
 Before a form field is queried for data, the validate event is thrown to it. Using this you can preprocess the value and/or set the invalid class on the field. 
+
 
 # Further Information
 * [Ajax-Usage](Ajax-Usage) see how to transmit the object using ajax
