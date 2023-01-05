@@ -30,6 +30,15 @@ This will then create a json that looks like this:
     countries: ["austria", "germany", "uk"]
 }
 ```
+
+Note: If name in the input fields must be the complete field-path without the prefix (not only the last part like in normal collections):
+```html
+      <ul class="selectcollection" data-field="data.profile.countries">
+		<li><input type="checkbox" name="profile.countries" value="austria">Austria</li>
+                ...
+      </ul>
+```
+
 # object selection with checkbox
 
 The object to put in the final json has to be put in each direct child (for tables make sure not to forget the tbody in order to avoid problems with some browsers).
