@@ -27,7 +27,7 @@ Following form fields are supported:
 | [object](https://github.com/corinis/jsForm/wiki/Objects)        | uses the pattern in data-display or the render function in data-render to render the input field based on the object.  |
 | setObj        | using this on a field just sets the object |
 | transient     | use this to ignore the value when calling get (works on inputs and collections) |
-| selectcollection | allow filling a collection by selecting the values |
+| [selectcollection](https://github.com/corinis/jsForm/wiki/Collection-Selection) | allow filling a collection by selecting the values |
 | bool          | used for checkboxes/selectboxes when holding a boolean value (true/false) |
 | boolean       | used for select boxes when holding a boolean value which might be null/empty ("true"/"false"/"") |
 | conditional   | allows hiding dom elements based on the fields defined in data-show/data-hide |
