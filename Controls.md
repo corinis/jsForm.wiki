@@ -69,6 +69,21 @@ can be used in combination with the above to only allow valid inputs and automat
 <input type="text" class="number autoclean"/>
 <input type="text" class="regexp autoclean mandatory" data-regexp="[^a-z]"/>
 ```
+# display formatting (field)
+
+When showing data with span/div class="field" you can add following formatting options:
+
+| Class    |                                       Description                                      | Sample         |
+|----------|:--------------------------------------------------------------------------------------:|----------------|
+| dateTime | Show as date-time                                                                      | 2.2.2023 12:45 |
+| date     | Just date                                                                              | 2.2.2023       |
+| time     | only time                                                                              | 13:22          |
+| byte     | byte formatting                                                                        | 12T 23G 34M    |
+| decimal  | decimal (2 post comma)                                                                 | 12.34          |
+| percent  | percent                                                                                | 12%            |
+| timespan | human readable time span                                                               | 2d 3h          |
+| bool     | either '' / 'X' or whatever is the data-true/data-false attribute of the value element | X              |
+
 
 # Special Controls
 
