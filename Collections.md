@@ -195,6 +195,17 @@ Delete a given row. This must be triggered on the "entry" element underneath the
   $("#mycollection tr.selected").trigger("delete");
 ```
 
+#### refresh
+
+Refreshes/repaints the entry. This must be triggered on the "line" and will use the data().pojo of this element to repaint:
+
+```
+  $("#mycollection tr.selected").data().pojo = { name: "new name" };
+  $("#mycollection tr.selected").trigger("refresh");
+```
+
+Note: postAddCollection is not triggered by a refresh.
+
 ### sort
 
 Sort a given row. This must be triggered on the "entry" element underneath the collection (i.e. the tr under tbody):
