@@ -161,6 +161,20 @@ $(".collection", $detail).on("postAddCollection", function(ev, line, data){
    alert("added new collection");
 });
 ```
+
+#### refreshed
+
+This is called after the data within a collection is filled. This event is part of each row so it should be created in the postAddcollection event
+
+```
+$(".collection", $detail).on("postAddCollection", function(ev, line, data){
+   $(line).on("refreshed", (_ev, line, pojo) {
+      alert("refreshed");
+   });
+});
+```
+
+
 ### trigger the collection
 
 These allow custom controls to be used to execute common functions. Note that the events described above will be triggered in combination as well.
@@ -206,6 +220,8 @@ Refreshes/repaints the entry. This must be triggered on the "line" and will use 
 ```
 
 Note: postAddCollection is not triggered by a refresh.
+
+
 
 #### sort
 
