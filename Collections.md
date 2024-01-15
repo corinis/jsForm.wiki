@@ -206,7 +206,7 @@ Refreshes/repaints the entry. This must be triggered on the "line" and will use 
 
 Note: postAddCollection is not triggered by a refresh.
 
-### sort
+#### sort
 
 Sort a given row. This must be triggered on the "entry" element underneath the collection (i.e. the tr under tbody):
 
@@ -214,6 +214,22 @@ Sort a given row. This must be triggered on the "entry" element underneath the c
   $("#mycollection tr.selected").trigger("sortUp");
   $("#mycollection tr.selected").trigger("sortDown");
 ```
+
+## Access to data of a single element
+
+You can access the (original) data object by simply accessing the pojo data-attribute.
+``` 
+  $("#mycollection tr:first").data().pojo
+```
+
+If you want to get the data with updates done via editing in the form you can use "getCollection":
+
+``` 
+  const firstElement = $("#myForm").jsForm("getCollection", [$("#mycollection tr:first")]);
+```
+
+Note that you need to pass an array with the element as the only entry.
+
 
 ## Templates
 
