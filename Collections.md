@@ -2,7 +2,7 @@ A collection can contain either primitives (i.e. String, Number) or whole object
 
 A collection needs two tags: a wrapper with the collection marker, and a container that is used as template.
 
-```html
+```htmlpr
 <div class="collection" data-field="data.links"> <!-- the wrapper -->
 	<div> <!--the container -->
 		... stuff to be repeated for each element of the collection ...
@@ -89,6 +89,7 @@ $("#taskCollection").data().prefill = function(obj, $line) {
 	obj.dueDate = new Date().getTime() + 24*3600*1000;  // close by tomorrow
 }
 ```
+This also allows modifying the data element or loading a completely different one.
 
 ### Collection Controls
 
