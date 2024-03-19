@@ -68,3 +68,29 @@ $("table").sorTable({});
 	classSortable: "sortable", 
 }
 ```
+
+## Sorter Class
+
+You can specify the default sorter used by using one of the defaults by specifying the type in the th:
+
+* number: sort as number (0,1,2,3..,9,10,...)
+* date: use the Date class to parse the content as date
+
+If nothing is specified it uses a normal string sort.
+
+## Custom Sorter
+
+If you add a data-function named sorter on the th then it will used instead. 
+
+```javascript
+// get a data attribute from the row
+$("th.custom").data().sorter = function(entry) {
+   console.log("sorting: ", entry.val);
+   if(entry.row.data().pojo) {
+      return entry.row.data().pojo.name;
+   }
+   return entry.val;
+};
+```
+
+
