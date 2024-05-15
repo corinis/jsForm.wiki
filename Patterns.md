@@ -33,7 +33,25 @@ And based on this we can add the following code:
 		$("select[name='tasks.state']").val("open");
 	});
 
+# Collection of strings
+
+You sometimes just want a simple list of keywords or similar in a collection. In this case you can use the "insert" and "insertAction" for editing without any extra javascript:
+
+```html
+<div class="input-group">
+	<input data-field="data.keywords" class="form-control insert string" />
+	<span class="input-group-text"><i class="action fa fa-plus insertAction" data-field="data.keywords"></i></span>
+</div>
+<ul class="collection" data-field="data.keywords">
+	<li><span class="field">keywords.</span> <i class="action remove fa fa-trash"></i>
+</ul>
+```
+
+This will allow editing of a list of keywords.
+
+
 # Collection with autocomplete
+
 Quite often you do not simply want to create a new element within a collection, but rather have an autocomplete control that allows to select an element from the database which you want to add.
 
 This can be accomplished by using the "insert" control and events:
