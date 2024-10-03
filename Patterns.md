@@ -49,6 +49,33 @@ You sometimes just want a simple list of keywords or similar in a collection. In
 
 This will allow editing of a list of keywords.
 
+# Collection with custom data
+
+If you have a collection of objects, and want to add data via javascript (i.e. in combination with an autocomplete or other already available data). You use the "add" trigger:
+
+
+```javascript
+$("#addProduct").on("click", () => {
+	const product = $("#product").data().pojo;
+	if(!product) {
+		return;
+	}
+	const prefill = {
+		product: product,
+		price: Number($("#priceInput").val(),
+		amount: 1	
+	};
+	
+	// clear the previously selected product
+	delete $("#product").data().pojo;
+	$("#product").val("");
+
+	// now add a new entry to the collection
+	$("#productList").trigger("add", [prefill]);
+});
+```
+
+
 
 # Collection with autocomplete
 
