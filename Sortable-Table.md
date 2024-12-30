@@ -1,6 +1,6 @@
 # SorTable
 
-Add some basic functions like sorting and selecting of rows to an existing table.
+This control adds support for sorting html tables using controls in the header and also allows filtering the table.
 
 For this to work, there needs to be a header row that controls the sorting. This is either:
  - "table>thead>tr>th","table>thead>tr>td" or "table>tr[eq:0]>td"
@@ -22,20 +22,24 @@ there will be unintended effects.
      <tr>
         <th class="sortable number">Id</th>
         <th class="sortable">Name</th>
+        <th><input class="quickfilter" placeholder="Filter"/></th>
       </tr>
   </thead>
   <tbody class="collection" data-field="data.groups">
      <tr>
        <td>5</td>
        <td>Test1</td>
+       <td></td>
       </tr>
      <tr>
        <td>8</td>
        <td>ASDF</td>
+       <td></td>
       </tr>
      <tr>
        <td>1</td>
        <td>Hello World</td>
+       <td></td>
       </tr>
   </tbody>
 </table>
