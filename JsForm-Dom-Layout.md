@@ -140,6 +140,10 @@ The data-pojo can also be set using `$("option").data().pojo = {};`
 You can use the class setObj and it will set the "data().pojo" to the given element. This allows i.e. data lookups in events.
 
 # Conditional
+
+**Conditionals will be removed in favor of https://github.com/rguliev/conditionize2.js/ which handles these cases better and is more flexible.**
+
+
 Conditionals allow to hide parts of a form depending if a field exist (exists means non-null, for number > 0, and if boolean non-false).
 
 You can use
@@ -157,6 +161,7 @@ This can be done by setting the class conditional and specifying the fields to c
 Note: this also works on user events, not only when the form is filled
 
 ### custom conditions
+
 
 For some the default condition will not suffice, so you can specify a callback function passed in the options and referenced through the data-eval:
 
