@@ -145,17 +145,16 @@ Conditionals allow to hide parts of a form depending if a field exist (exists me
 You can use
 * data-show: only show if the value if non-empty and non-false
 * data-hide: hide if the value is set
-* data-toggle: live toggle based on the value (you can "invert" it by prefixing the value with !). This only works for one single field
 
 This can be done by setting the class conditional and specifying the fields to check in the data-show (meaning: show the dom element if any of the given fields exist) or data-hide (meaning: hide if any of the fields exists).
 ```html
   <input type="checkbox" name="data.active"/> activate Age<br/>
-  <div class="conditional" data-toggle="data.active">
+  <div class="conditional" data-show="data.active">
 		Age: <input name="data.age" class="number"/><br/>
   </div>
 ```
 
-Note: this also works "life"
+Note: this also works on user events, not only when the form is filled
 
 ### custom conditions
 
