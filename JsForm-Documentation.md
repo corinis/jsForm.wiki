@@ -95,18 +95,38 @@ Fill the form based on a given data object. This will clear all fields before fi
 Note that a fill will reset the form compleely and also (re-)apply the "changed" functionality.
 
 ```javascript
-$("#reload").click(function(){
+$("#reload").on("click", function(){
 	// get updated data from the json
 	$.getJSON('ajax/test.json', function(data) {
 		$("#details").jsForm("fill", data);
 	};
 });
 ```
+
+## jsForm("repaint", subdom, noInput)
+
+Repaint a sub-dom (not the whole form, but only a part of it). This can be used to change data without affecting the whole form. i.e. when updating display only fields
+
+* subdom: the dom object to fill
+* noInput: set true, and only .field elements wil lbe fillet, no controls (input)
+
+```javascript
+// get the jsform object
+const data = $("#details").jsForm("getData");
+// change a value 
+data.contact.displayName = "new name";
+// now repaint only parts
+$("#details").jsForm("repaint", $("#preview"), false);
+
+```
+
+
+
 ## jsForm("clear")
 Calling this will clear the given form. This will not clear the internal object,but just the form fields.
 
 ```javascript
-$("#clear").click(function(){
+$("#clear").on("click", function(){
 	$("#details").jsForm("clear");
 });
 ```
@@ -117,7 +137,7 @@ Reset the form with the last data, overwriting any changes made by the user.
 Note: This will clear and then build up the form again. so any DOM changes made externally might also be reverted!
 
 ```javascript
-$("#reset").click(functin(){
+$("#reset").on("click", function(){
 	$("#details").jsForm("reset");
 });
 ```
@@ -139,7 +159,7 @@ You can optionally set an "idField" if you want sub-object to be compared only b
 
 
 ```javascript
-$("#check").click(function(){
+$("#check").on("click", function(){
 	$.getJSON('ajax/test.json', function(data) {
 		if(!$("#details").jsForm("equals", data)) {
 			alert("data is different!");
